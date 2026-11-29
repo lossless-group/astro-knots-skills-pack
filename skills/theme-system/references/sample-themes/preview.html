@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rex Sample Themes</title>
+<style>
+  :root { color-scheme: dark; --page: #1f242c; --label: #8a949e; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px 16px; background: var(--page); color: var(--label);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+  h1 { font-size: 18px; font-weight: 600; color: #c9d1d9; margin: 0 0 4px; }
+  p { margin: 0 0 24px; font-size: 13px; max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, 220px); gap: 24px 20px; justify-content: start; }
+  figure { margin: 0; }
+  figcaption { text-align: center; font-size: 17px; margin-top: 10px; }
+  figcaption small { font-size: 11px; color: #d2a85a; }
+  /* Card geometry follows the Rex picker at screenshot scale (220 x 132). */
+  .card { position: relative; width: 220px; height: 132px; border-radius: 22px; background: var(--bg);
+          box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 12%, var(--bg)); }
+  .aa { position: absolute; left: 22px; top: 22px; font-size: 34px; line-height: 44px; color: var(--ink); }
+  .chip { position: absolute; left: 103px; top: 22px; width: 48px; height: 44px; border-radius: 8px;
+          background: var(--chip); color: var(--chip-ink); font: 30px/44px ui-monospace, Menlo, monospace; text-align: center; }
+  .cur { position: absolute; left: 165px; top: 22px; width: 24px; height: 44px; border-radius: 6px;
+         background: var(--cur); color: var(--cur-ink); font: 22px/44px ui-monospace, Menlo, monospace; text-align: center; }
+  .sw { position: absolute; left: 12px; top: 92px; display: flex; }
+  .sw i { display: block; width: 26px; height: 26px; border-radius: 50%; margin-right: -2px;
+          box-shadow: 0 0 0 5px var(--bg); }
+  .sw i:first-child { box-shadow: none; }
+</style>
+</head>
+<body>
+  <h1>Sample themes sampled from Rex</h1>
+  <p>Each card shows the theme's background, foreground ("Aa"), prompt chip ("~/"), cursor and its eight ANSI-like swatches
+  (black, red, green, yellow, blue, magenta, cyan, white). Colors were read from the pixels of Rex's theme picker on 2026-11-21.
+  Names are Rex's. "est." marks a card with a value sampled from a partly cut-off card.</p>
+  <div class="grid">
+    <figure>
+      <div class="card" style="--bg:#0e1117;--ink:#e6ebf1;--chip:#e6ecf2;--chip-ink:#0f1218;--cur:#417ef7;--cur-ink:#eff7ff">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#494f58" title="black #494f58"></i><i style="background:#ff7367" title="red #ff7367"></i><i style="background:#46bd3f" title="green #46bd3f"></i><i style="background:#ce9923" title="yellow #ce9923"></i><i style="background:#66a3ff" title="blue #66a3ff"></i><i style="background:#b68bff" title="magenta #b68bff"></i><i style="background:#3fc7d6" title="cyan #3fc7d6"></i><i style="background:#b1b8c1" title="white #b1b8c1"></i></div>
+      </div>
+      <figcaption>Merino Dark</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#07101b;--ink:#bacbd7;--chip:#16324c;--chip-ink:#dde9f1;--cur:#57e7c1;--cur-ink:#07101b">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#0f1c2a" title="black #0f1c2a"></i><i style="background:#dd6766" title="red #dd6766"></i><i style="background:#59ca98" title="green #59ca98"></i><i style="background:#d1b361" title="yellow #d1b361"></i><i style="background:#4f8fd0" title="blue #4f8fd0"></i><i style="background:#8d79c6" title="magenta #8d79c6"></i><i style="background:#45becf" title="cyan #45becf"></i><i style="background:#9fb2bf" title="white #9fb2bf"></i></div>
+      </div>
+      <figcaption>Abyssal Trench</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#15181a;--ink:#c9d2d2;--chip:#25393c;--chip-ink:#e5ecec;--cur:#87d9c5;--cur-ink:#15181a">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#202527" title="black #202527"></i><i style="background:#d7796f" title="red #d7796f"></i><i style="background:#84c09f" title="green #84c09f"></i><i style="background:#ceb074" title="yellow #ceb074"></i><i style="background:#789ec0" title="blue #789ec0"></i><i style="background:#a290be" title="magenta #a290be"></i><i style="background:#6ec3b6" title="cyan #6ec3b6"></i><i style="background:#aab5b5" title="white #aab5b5"></i></div>
+      </div>
+      <figcaption>Basalt Shore</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#141009;--ink:#edc786;--chip:#483213;--chip-ink:#fee7bb;--cur:#ffb427;--cur-ink:#140f08">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#231a0f" title="black #231a0f"></i><i style="background:#df7841" title="red #df7841"></i><i style="background:#b7a841" title="green #b7a841"></i><i style="background:#ffb427" title="yellow #ffb427"></i><i style="background:#c38e51" title="blue #c38e51"></i><i style="background:#c88b64" title="magenta #c88b64"></i><i style="background:#d0a854" title="cyan #d0a854"></i><i style="background:#c9a873" title="white #c9a873"></i></div>
+      </div>
+      <figcaption>Cathode Amber</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#161616;--ink:#d4d1cc;--chip:#3a3835;--chip-ink:#edebe6;--cur:#d65f3b;--cur-ink:#161616">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#222222" title="black #222222"></i><i style="background:#cf6d4f" title="red #cf6d4f"></i><i style="background:#9daa86" title="green #9daa86"></i><i style="background:#cbae7c" title="yellow #cbae7c"></i><i style="background:#8e9fb2" title="blue #8e9fb2"></i><i style="background:#ad94a7" title="magenta #ad94a7"></i><i style="background:#93afa8" title="cyan #93afa8"></i><i style="background:#b2afaa" title="white #b2afaa"></i></div>
+      </div>
+      <figcaption>Charcoal Atelier</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#151111;--ink:#dacbc5;--chip:#42272a;--chip-ink:#f0e5e1;--cur:#ff6038;--cur-ink:#141011">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#211a1b" title="black #211a1b"></i><i style="background:#ef543f" title="red #ef543f"></i><i style="background:#9aad75" title="green #9aad75"></i><i style="background:#eaa150" title="yellow #eaa150"></i><i style="background:#8f88c1" title="blue #8f88c1"></i><i style="background:#ce7993" title="magenta #ce7993"></i><i style="background:#94b2a8" title="cyan #94b2a8"></i><i style="background:#bcafaa" title="white #bcafaa"></i></div>
+      </div>
+      <figcaption>Cinder Peak</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#11151c;--ink:#c3ccd9;--chip:#22395e;--chip-ink:#e2e9f1;--cur:#60a5ff;--cur-ink:#11151c">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#1b2129" title="black #1b2129"></i><i style="background:#e0706f" title="red #e0706f"></i><i style="background:#89b369" title="green #89b369"></i><i style="background:#d0aa61" title="yellow #d0aa61"></i><i style="background:#5d93de" title="blue #5d93de"></i><i style="background:#9985cc" title="magenta #9985cc"></i><i style="background:#5cb4c8" title="cyan #5cb4c8"></i><i style="background:#a3aebb" title="white #a3aebb"></i></div>
+      </div>
+      <figcaption>Cobalt Foundry</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#161210;--ink:#ddcfc3;--chip:#44312a;--chip-ink:#f1e7df;--cur:#ed9353;--cur-ink:#161210">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#231b18" title="black #231b18"></i><i style="background:#d76e4f" title="red #d76e4f"></i><i style="background:#a6b16d" title="green #a6b16d"></i><i style="background:#e2a85c" title="yellow #e2a85c"></i><i style="background:#919fb1" title="blue #919fb1"></i><i style="background:#c38b8d" title="magenta #c38b8d"></i><i style="background:#93b0a2" title="cyan #93b0a2"></i><i style="background:#beb2a6" title="white #beb2a6"></i></div>
+      </div>
+      <figcaption>Ember Hollow</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#14111f;--ink:#d9d1ec;--chip:#382b59;--chip-ink:#eee9f8;--cur:#ff6fe1;--cur-ink:#14101e">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#201a31" title="black #201a31"></i><i style="background:#f4668f" title="red #f4668f"></i><i style="background:#7be3a7" title="green #7be3a7"></i><i style="background:#fdc95e" title="yellow #fdc95e"></i><i style="background:#7e99f4" title="blue #7e99f4"></i><i style="background:#c080f1" title="magenta #c080f1"></i><i style="background:#67d1eb" title="cyan #67d1eb"></i><i style="background:#b2a9cc" title="white #b2a9cc"></i></div>
+      </div>
+      <figcaption>Heliotrope Haze</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#111622;--ink:#cdd5e8;--chip:#293657;--chip-ink:#e6ebf6;--cur:#88a7f1;--cur-ink:#111622">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#1c2232" title="black #1c2232"></i><i style="background:#d96c79" title="red #d96c79"></i><i style="background:#84c08c" title="green #84c08c"></i><i style="background:#d5b171" title="yellow #d5b171"></i><i style="background:#7595e6" title="blue #7595e6"></i><i style="background:#a286de" title="magenta #a286de"></i><i style="background:#6eb7d4" title="cyan #6eb7d4"></i><i style="background:#abb6cd" title="white #abb6cd"></i></div>
+      </div>
+      <figcaption>Ink Meridian</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#191c19;--ink:#cdd4cd;--chip:#313a33;--chip-ink:#e8ece7;--cur:#adc7ad;--cur-ink:#181b18">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#242823" title="black #242823"></i><i style="background:#d0908f" title="red #d0908f"></i><i style="background:#9ebd9b" title="green #9ebd9b"></i><i style="background:#d0bc8d" title="yellow #d0bc8d"></i><i style="background:#92a7bf" title="blue #92a7bf"></i><i style="background:#af9db9" title="magenta #af9db9"></i><i style="background:#97bab2" title="cyan #97bab2"></i><i style="background:#b4bdb4" title="white #b4bdb4"></i></div>
+      </div>
+      <figcaption>Juniper Smoke <small>est.</small></figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#0f141b;--ink:#cad3dc;--chip:#26374b;--chip-ink:#e6edf3;--cur:#96b7d7;--cur-ink:#0f141b">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#18202a" title="black #18202a"></i><i style="background:#d36f7a" title="red #d36f7a"></i><i style="background:#86b989" title="green #86b989"></i><i style="background:#d4b276" title="yellow #d4b276"></i><i style="background:#77a1cd" title="blue #77a1cd"></i><i style="background:#a18cc5" title="magenta #a18cc5"></i><i style="background:#76b5ba" title="cyan #76b5ba"></i><i style="background:#afbac7" title="white #afbac7"></i></div>
+      </div>
+      <figcaption>Midnight Tundra</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#141a16;--ink:#c6d1c5;--chip:#2f3f33;--chip-ink:#e3ebe2;--cur:#a2c2a0;--cur-ink:#141a16">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#1d2620" title="black #1d2620"></i><i style="background:#c97a6f" title="red #c97a6f"></i><i style="background:#96bf90" title="green #96bf90"></i><i style="background:#c6ae75" title="yellow #c6ae75"></i><i style="background:#7ca3b6" title="blue #7ca3b6"></i><i style="background:#a494b9" title="magenta #a494b9"></i><i style="background:#82b5a3" title="cyan #82b5a3"></i><i style="background:#aeb9ae" title="white #aeb9ae"></i></div>
+      </div>
+      <figcaption>Misty Forest</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#101710;--ink:#c8d4c2;--chip:#2a4029;--chip-ink:#e5ede1;--cur:#99d58f;--cur-ink:#101710">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#1c261b" title="black #1c261b"></i><i style="background:#ce7568" title="red #ce7568"></i><i style="background:#7ebe73" title="green #7ebe73"></i><i style="background:#cbb461" title="yellow #cbb461"></i><i style="background:#729cbc" title="blue #729cbc"></i><i style="background:#9f88ba" title="magenta #9f88ba"></i><i style="background:#72baa0" title="cyan #72baa0"></i><i style="background:#abb9a6" title="white #abb9a6"></i></div>
+      </div>
+      <figcaption>Moss Cathedral</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#0d0d15;--ink:#d8dbee;--chip:#2c2c48;--chip-ink:#eff1fe;--cur:#ff27e1;--cur-ink:#0d0d15">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#1a1a27" title="black #1a1a27"></i><i style="background:#ff4167" title="red #ff4167"></i><i style="background:#43e190" title="green #43e190"></i><i style="background:#ffd158" title="yellow #ffd158"></i><i style="background:#5d9aff" title="blue #5d9aff"></i><i style="background:#be73ff" title="magenta #be73ff"></i><i style="background:#34d9e7" title="cyan #34d9e7"></i><i style="background:#b7bad5" title="white #b7bad5"></i></div>
+      </div>
+      <figcaption>Neon Arcade</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#181216;--ink:#deccd5;--chip:#402d37;--chip-ink:#f3e7ed;--cur:#ee79a3;--cur-ink:#181216">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#251c22" title="black #251c22"></i><i style="background:#e86888" title="red #e86888"></i><i style="background:#92bb92" title="green #92bb92"></i><i style="background:#daaf7b" title="yellow #daaf7b"></i><i style="background:#8f95d4" title="blue #8f95d4"></i><i style="background:#c685bf" title="magenta #c685bf"></i><i style="background:#89b7b3" title="cyan #89b7b3"></i><i style="background:#beadb6" title="white #beadb6"></i></div>
+      </div>
+      <figcaption>Nocturne Rose</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#181012;--ink:#dccbc1;--chip:#42282c;--chip-ink:#efe3dc;--cur:#d26457;--cur-ink:#181012">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#261b1d" title="black #261b1d"></i><i style="background:#c55d53" title="red #c55d53"></i><i style="background:#98ad75" title="green #98ad75"></i><i style="background:#d3a65e" title="yellow #d3a65e"></i><i style="background:#9097b6" title="blue #9097b6"></i><i style="background:#b97f93" title="magenta #b97f93"></i><i style="background:#93b0a0" title="cyan #93b0a0"></i><i style="background:#bcaba2" title="white #bcaba2"></i></div>
+      </div>
+      <figcaption>Oxblood Library</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#0e1719;--ink:#c4d7d7;--chip:#1a393f;--chip-ink:#e1eced;--cur:#3bd3c3;--cur-ink:#0d1618">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#172325" title="black #172325"></i><i style="background:#db716b" title="red #db716b"></i><i style="background:#74c68b" title="green #74c68b"></i><i style="background:#ceb469" title="yellow #ceb469"></i><i style="background:#619ec9" title="blue #619ec9"></i><i style="background:#9b8cc9" title="magenta #9b8cc9"></i><i style="background:#45c7ba" title="cyan #45c7ba"></i><i style="background:#a2b6b6" title="white #a2b6b6"></i></div>
+      </div>
+      <figcaption>Petrol Lagoon</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#0b120c;--ink:#b2e3aa;--chip:#22411e;--chip-ink:#d7f4d3;--cur:#73f255;--cur-ink:#0b120c">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#162414" title="black #162414"></i><i style="background:#ca9b62" title="red #ca9b62"></i><i style="background:#66d44c" title="green #66d44c"></i><i style="background:#addc62" title="yellow #addc62"></i><i style="background:#5cbb81" title="blue #5cbb81"></i><i style="background:#9ace77" title="magenta #9ace77"></i><i style="background:#67e0af" title="cyan #67e0af"></i><i style="background:#96c28e" title="white #96c28e"></i></div>
+      </div>
+      <figcaption>Phosphor Archive</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#0c1016;--ink:#d0d8e0;--chip:#1f3549;--chip-ink:#e8f0f6;--cur:#7ef4b6;--cur-ink:#0c1016">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#161d26" title="black #161d26"></i><i style="background:#ea6c85" title="red #ea6c85"></i><i style="background:#5de39e" title="green #5de39e"></i><i style="background:#e2c66b" title="yellow #e2c66b"></i><i style="background:#6ca3e6" title="blue #6ca3e6"></i><i style="background:#a387ee" title="magenta #a387ee"></i><i style="background:#4ed6dc" title="cyan #4ed6dc"></i><i style="background:#aab8c3" title="white #aab8c3"></i></div>
+      </div>
+      <figcaption>Polar Aurora</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#15110e;--ink:#d6c8b8;--chip:#3d3226;--chip-ink:#ede2d4;--cur:#c38b4d;--cur-ink:#15110e">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#231c16" title="black #231c16"></i><i style="background:#c67154" title="red #c67154"></i><i style="background:#99a86d" title="green #99a86d"></i><i style="background:#cfa461" title="yellow #cfa461"></i><i style="background:#8e95a6" title="blue #8e95a6"></i><i style="background:#b08b92" title="magenta #b08b92"></i><i style="background:#93ac93" title="cyan #93ac93"></i><i style="background:#baad9d" title="white #baad9d"></i></div>
+      </div>
+      <figcaption>Roasted Umber</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#13131f;--ink:#d7d3c8;--chip:#33324c;--chip-ink:#efebdf;--cur:#ffc130;--cur-ink:#13131f">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#1e1e2f" title="black #1e1e2f"></i><i style="background:#db6e5b" title="red #db6e5b"></i><i style="background:#a0b56e" title="green #a0b56e"></i><i style="background:#ffc130" title="yellow #ffc130"></i><i style="background:#7f8ecd" title="blue #7f8ecd"></i><i style="background:#b488bd" title="magenta #b488bd"></i><i style="background:#7db8ae" title="cyan #7db8ae"></i><i style="background:#b4b0a4" title="white #b4b0a4"></i></div>
+      </div>
+      <figcaption>Saffron Nightfall</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#131313;--ink:#b3b3b3;--chip:#b3b3b3;--chip-ink:#1b1b1b;--cur:#f4f4f4;--cur-ink:#1a1a1a">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#1a1a1a" title="black #1a1a1a"></i><i style="background:#b4b4b4" title="red #b4b4b4"></i><i style="background:#707070" title="green #707070"></i><i style="background:#b4b4b4" title="yellow #b4b4b4"></i><i style="background:#707070" title="blue #707070"></i><i style="background:#b4b4b4" title="magenta #b4b4b4"></i><i style="background:#707070" title="cyan #707070"></i><i style="background:#b2b2b2" title="white #b2b2b2"></i></div>
+      </div>
+      <figcaption>Silver Point Dark</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#161412;--ink:#dbd0bf;--chip:#413629;--chip-ink:#f0e8dc;--cur:#e2a962;--cur-ink:#161412">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#25201c" title="black #25201c"></i><i style="background:#d07056" title="red #d07056"></i><i style="background:#a2b06c" title="green #a2b06c"></i><i style="background:#daa55e" title="yellow #daa55e"></i><i style="background:#8997ae" title="blue #8997ae"></i><i style="background:#b88aa1" title="magenta #b88aa1"></i><i style="background:#96b39d" title="cyan #96b39d"></i><i style="background:#beb3a2" title="white #beb3a2"></i></div>
+      </div>
+      <figcaption>Sonoran Dusk</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#0b0b0a;--ink:#ebebeb;--chip:#333333;--chip-ink:#fdfdfd;--cur:#ff1913;--cur-ink:#0a0a0a">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#1a1a1a" title="black #1a1a1a"></i><i style="background:#ff3a30" title="red #ff3a30"></i><i style="background:#a7d08d" title="green #a7d08d"></i><i style="background:#e3c15f" title="yellow #e3c15f"></i><i style="background:#88b1e7" title="blue #88b1e7"></i><i style="background:#c895ce" title="magenta #c895ce"></i><i style="background:#7cd0d4" title="cyan #7cd0d4"></i><i style="background:#c7c7c7" title="white #c7c7c7"></i></div>
+      </div>
+      <figcaption>Static Noir</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#161121;--ink:#d3cae4;--chip:#352a50;--chip-ink:#ebe5f6;--cur:#c4a1ef;--cur-ink:#161121">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#221a33" title="black #221a33"></i><i style="background:#db7194" title="red #db7194"></i><i style="background:#8abc8d" title="green #8abc8d"></i><i style="background:#d7af79" title="yellow #d7af79"></i><i style="background:#8294da" title="blue #8294da"></i><i style="background:#b28add" title="magenta #b28add"></i><i style="background:#85b8c5" title="cyan #85b8c5"></i><i style="background:#b1a8c7" title="white #b1a8c7"></i></div>
+      </div>
+      <figcaption>Velvet Dusk</figcaption>
+    </figure>
+    <figure>
+      <div class="card" style="--bg:#282a37;--ink:#f6f6ee;--chip:#44485f;--chip-ink:#fcfcf9;--cur:#f7f7ef;--cur-ink:#282a37">
+        <span class="aa">Aa</span><span class="chip">~/</span><span class="cur">_</span>
+        <div class="sw"><i style="background:#20222d" title="black #20222d"></i><i style="background:#ff4f49" title="red #ff4f49"></i><i style="background:#55f67e" title="green #55f67e"></i><i style="background:#f5f38e" title="yellow #f5f38e"></i><i style="background:#b195f6" title="blue #b195f6"></i><i style="background:#ff71d5" title="magenta #ff71d5"></i><i style="background:#a2eaf5" title="cyan #a2eaf5"></i><i style="background:#f0f0e8" title="white #f0f0e8"></i></div>
+      </div>
+      <figcaption>Whitby Bay</figcaption>
+    </figure>
+  </div>
+</body>
+</html>

@@ -1,0 +1,51 @@
+/*
+ * Velvet Dusk, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Velvet Dusk" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__velvet-dusk-base: #161121;        /* card background */
+  --color__velvet-dusk-ink: #d3cae4;         /* foreground ("Aa") */
+  --color__velvet-dusk-chip: #352a50;        /* prompt chip background ("~/") */
+  --color__velvet-dusk-chip-ink: #ebe5f6;    /* prompt chip text */
+  --color__velvet-dusk-cursor: #c4a1ef;      /* cursor block */
+  --color__velvet-dusk-cursor-ink: #161121;  /* underscore drawn on the cursor */
+  --color__velvet-dusk-ansi-black: #221a33;
+  --color__velvet-dusk-ansi-red: #db7194;
+  --color__velvet-dusk-ansi-green: #8abc8d;
+  --color__velvet-dusk-ansi-yellow: #d7af79;
+  --color__velvet-dusk-ansi-blue: #8294da;
+  --color__velvet-dusk-ansi-magenta: #b28add;
+  --color__velvet-dusk-ansi-cyan: #85b8c5;
+  --color__velvet-dusk-ansi-white: #b1a8c7;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-velvet-dusk,
+.theme-velvet-dusk[data-mode="dark"] {
+  --color-background: var(--color__velvet-dusk-base);
+  --color-surface: color-mix(in oklab, var(--color__velvet-dusk-ink) 6%, var(--color__velvet-dusk-base));
+  --color-text: var(--color__velvet-dusk-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__velvet-dusk-ink) 62%, var(--color__velvet-dusk-base));
+  --color-border: color-mix(in oklab, var(--color__velvet-dusk-ink) 16%, var(--color__velvet-dusk-base));
+
+  --color-accent: var(--color__velvet-dusk-cursor);
+  --color-accent-contrast: var(--color__velvet-dusk-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__velvet-dusk-chip);
+  --color-badge-text: var(--color__velvet-dusk-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__velvet-dusk-ansi-red);
+  --color-success: var(--color__velvet-dusk-ansi-green);
+  --color-warning: var(--color__velvet-dusk-ansi-yellow);
+  --color-info: var(--color__velvet-dusk-ansi-blue);
+}

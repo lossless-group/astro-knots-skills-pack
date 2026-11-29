@@ -1,0 +1,53 @@
+/*
+ * Juniper Smoke, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Juniper Smoke" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ *
+ * Note: The card is cut off at the screenshot's right edge; the white swatch was sampled from the sliver still visible and is marked estimated.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__juniper-smoke-base: #191c19;        /* card background */
+  --color__juniper-smoke-ink: #cdd4cd;         /* foreground ("Aa") */
+  --color__juniper-smoke-chip: #313a33;        /* prompt chip background ("~/") */
+  --color__juniper-smoke-chip-ink: #e8ece7;    /* prompt chip text */
+  --color__juniper-smoke-cursor: #adc7ad;      /* cursor block */
+  --color__juniper-smoke-cursor-ink: #181b18;  /* underscore drawn on the cursor */
+  --color__juniper-smoke-ansi-black: #242823;
+  --color__juniper-smoke-ansi-red: #d0908f;
+  --color__juniper-smoke-ansi-green: #9ebd9b;
+  --color__juniper-smoke-ansi-yellow: #d0bc8d;
+  --color__juniper-smoke-ansi-blue: #92a7bf;
+  --color__juniper-smoke-ansi-magenta: #af9db9;
+  --color__juniper-smoke-ansi-cyan: #97bab2;
+  --color__juniper-smoke-ansi-white: #b4bdb4;  /* estimated: card cut at screenshot edge */
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-juniper-smoke,
+.theme-juniper-smoke[data-mode="dark"] {
+  --color-background: var(--color__juniper-smoke-base);
+  --color-surface: color-mix(in oklab, var(--color__juniper-smoke-ink) 6%, var(--color__juniper-smoke-base));
+  --color-text: var(--color__juniper-smoke-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__juniper-smoke-ink) 62%, var(--color__juniper-smoke-base));
+  --color-border: color-mix(in oklab, var(--color__juniper-smoke-ink) 16%, var(--color__juniper-smoke-base));
+
+  --color-accent: var(--color__juniper-smoke-cursor);
+  --color-accent-contrast: var(--color__juniper-smoke-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__juniper-smoke-chip);
+  --color-badge-text: var(--color__juniper-smoke-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__juniper-smoke-ansi-red);
+  --color-success: var(--color__juniper-smoke-ansi-green);
+  --color-warning: var(--color__juniper-smoke-ansi-yellow);
+  --color-info: var(--color__juniper-smoke-ansi-blue);
+}

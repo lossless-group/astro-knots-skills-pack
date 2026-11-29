@@ -1,0 +1,51 @@
+/*
+ * Heliotrope Haze, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Heliotrope Haze" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__heliotrope-haze-base: #14111f;        /* card background */
+  --color__heliotrope-haze-ink: #d9d1ec;         /* foreground ("Aa") */
+  --color__heliotrope-haze-chip: #382b59;        /* prompt chip background ("~/") */
+  --color__heliotrope-haze-chip-ink: #eee9f8;    /* prompt chip text */
+  --color__heliotrope-haze-cursor: #ff6fe1;      /* cursor block */
+  --color__heliotrope-haze-cursor-ink: #14101e;  /* underscore drawn on the cursor */
+  --color__heliotrope-haze-ansi-black: #201a31;
+  --color__heliotrope-haze-ansi-red: #f4668f;
+  --color__heliotrope-haze-ansi-green: #7be3a7;
+  --color__heliotrope-haze-ansi-yellow: #fdc95e;
+  --color__heliotrope-haze-ansi-blue: #7e99f4;
+  --color__heliotrope-haze-ansi-magenta: #c080f1;
+  --color__heliotrope-haze-ansi-cyan: #67d1eb;
+  --color__heliotrope-haze-ansi-white: #b2a9cc;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-heliotrope-haze,
+.theme-heliotrope-haze[data-mode="dark"] {
+  --color-background: var(--color__heliotrope-haze-base);
+  --color-surface: color-mix(in oklab, var(--color__heliotrope-haze-ink) 6%, var(--color__heliotrope-haze-base));
+  --color-text: var(--color__heliotrope-haze-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__heliotrope-haze-ink) 62%, var(--color__heliotrope-haze-base));
+  --color-border: color-mix(in oklab, var(--color__heliotrope-haze-ink) 16%, var(--color__heliotrope-haze-base));
+
+  --color-accent: var(--color__heliotrope-haze-cursor);
+  --color-accent-contrast: var(--color__heliotrope-haze-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__heliotrope-haze-chip);
+  --color-badge-text: var(--color__heliotrope-haze-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__heliotrope-haze-ansi-red);
+  --color-success: var(--color__heliotrope-haze-ansi-green);
+  --color-warning: var(--color__heliotrope-haze-ansi-yellow);
+  --color-info: var(--color__heliotrope-haze-ansi-blue);
+}

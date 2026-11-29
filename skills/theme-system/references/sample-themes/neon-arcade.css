@@ -1,0 +1,51 @@
+/*
+ * Neon Arcade, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Neon Arcade" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__neon-arcade-base: #0d0d15;        /* card background */
+  --color__neon-arcade-ink: #d8dbee;         /* foreground ("Aa") */
+  --color__neon-arcade-chip: #2c2c48;        /* prompt chip background ("~/") */
+  --color__neon-arcade-chip-ink: #eff1fe;    /* prompt chip text */
+  --color__neon-arcade-cursor: #ff27e1;      /* cursor block */
+  --color__neon-arcade-cursor-ink: #0d0d15;  /* underscore drawn on the cursor */
+  --color__neon-arcade-ansi-black: #1a1a27;
+  --color__neon-arcade-ansi-red: #ff4167;
+  --color__neon-arcade-ansi-green: #43e190;
+  --color__neon-arcade-ansi-yellow: #ffd158;
+  --color__neon-arcade-ansi-blue: #5d9aff;
+  --color__neon-arcade-ansi-magenta: #be73ff;
+  --color__neon-arcade-ansi-cyan: #34d9e7;
+  --color__neon-arcade-ansi-white: #b7bad5;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-neon-arcade,
+.theme-neon-arcade[data-mode="dark"] {
+  --color-background: var(--color__neon-arcade-base);
+  --color-surface: color-mix(in oklab, var(--color__neon-arcade-ink) 6%, var(--color__neon-arcade-base));
+  --color-text: var(--color__neon-arcade-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__neon-arcade-ink) 62%, var(--color__neon-arcade-base));
+  --color-border: color-mix(in oklab, var(--color__neon-arcade-ink) 16%, var(--color__neon-arcade-base));
+
+  --color-accent: var(--color__neon-arcade-cursor);
+  --color-accent-contrast: var(--color__neon-arcade-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__neon-arcade-chip);
+  --color-badge-text: var(--color__neon-arcade-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__neon-arcade-ansi-red);
+  --color-success: var(--color__neon-arcade-ansi-green);
+  --color-warning: var(--color__neon-arcade-ansi-yellow);
+  --color-info: var(--color__neon-arcade-ansi-blue);
+}

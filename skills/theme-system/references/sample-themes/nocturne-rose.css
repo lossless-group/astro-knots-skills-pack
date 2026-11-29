@@ -1,0 +1,51 @@
+/*
+ * Nocturne Rose, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Nocturne Rose" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__nocturne-rose-base: #181216;        /* card background */
+  --color__nocturne-rose-ink: #deccd5;         /* foreground ("Aa") */
+  --color__nocturne-rose-chip: #402d37;        /* prompt chip background ("~/") */
+  --color__nocturne-rose-chip-ink: #f3e7ed;    /* prompt chip text */
+  --color__nocturne-rose-cursor: #ee79a3;      /* cursor block */
+  --color__nocturne-rose-cursor-ink: #181216;  /* underscore drawn on the cursor */
+  --color__nocturne-rose-ansi-black: #251c22;
+  --color__nocturne-rose-ansi-red: #e86888;
+  --color__nocturne-rose-ansi-green: #92bb92;
+  --color__nocturne-rose-ansi-yellow: #daaf7b;
+  --color__nocturne-rose-ansi-blue: #8f95d4;
+  --color__nocturne-rose-ansi-magenta: #c685bf;
+  --color__nocturne-rose-ansi-cyan: #89b7b3;
+  --color__nocturne-rose-ansi-white: #beadb6;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-nocturne-rose,
+.theme-nocturne-rose[data-mode="dark"] {
+  --color-background: var(--color__nocturne-rose-base);
+  --color-surface: color-mix(in oklab, var(--color__nocturne-rose-ink) 6%, var(--color__nocturne-rose-base));
+  --color-text: var(--color__nocturne-rose-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__nocturne-rose-ink) 62%, var(--color__nocturne-rose-base));
+  --color-border: color-mix(in oklab, var(--color__nocturne-rose-ink) 16%, var(--color__nocturne-rose-base));
+
+  --color-accent: var(--color__nocturne-rose-cursor);
+  --color-accent-contrast: var(--color__nocturne-rose-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__nocturne-rose-chip);
+  --color-badge-text: var(--color__nocturne-rose-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__nocturne-rose-ansi-red);
+  --color-success: var(--color__nocturne-rose-ansi-green);
+  --color-warning: var(--color__nocturne-rose-ansi-yellow);
+  --color-info: var(--color__nocturne-rose-ansi-blue);
+}

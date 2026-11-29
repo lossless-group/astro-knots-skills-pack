@@ -1,0 +1,53 @@
+/*
+ * Merino Dark, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Merino Dark" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ *
+ * Note: Rex's default theme. The prompt chip is light on dark, so the badge tokens invert relative to the page.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__merino-dark-base: #0e1117;        /* card background */
+  --color__merino-dark-ink: #e6ebf1;         /* foreground ("Aa") */
+  --color__merino-dark-chip: #e6ecf2;        /* prompt chip background ("~/") */
+  --color__merino-dark-chip-ink: #0f1218;    /* prompt chip text */
+  --color__merino-dark-cursor: #417ef7;      /* cursor block */
+  --color__merino-dark-cursor-ink: #eff7ff;  /* underscore drawn on the cursor */
+  --color__merino-dark-ansi-black: #494f58;
+  --color__merino-dark-ansi-red: #ff7367;
+  --color__merino-dark-ansi-green: #46bd3f;
+  --color__merino-dark-ansi-yellow: #ce9923;
+  --color__merino-dark-ansi-blue: #66a3ff;
+  --color__merino-dark-ansi-magenta: #b68bff;
+  --color__merino-dark-ansi-cyan: #3fc7d6;
+  --color__merino-dark-ansi-white: #b1b8c1;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-merino-dark,
+.theme-merino-dark[data-mode="dark"] {
+  --color-background: var(--color__merino-dark-base);
+  --color-surface: color-mix(in oklab, var(--color__merino-dark-ink) 6%, var(--color__merino-dark-base));
+  --color-text: var(--color__merino-dark-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__merino-dark-ink) 62%, var(--color__merino-dark-base));
+  --color-border: color-mix(in oklab, var(--color__merino-dark-ink) 16%, var(--color__merino-dark-base));
+
+  --color-accent: var(--color__merino-dark-cursor);
+  --color-accent-contrast: var(--color__merino-dark-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__merino-dark-chip);
+  --color-badge-text: var(--color__merino-dark-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__merino-dark-ansi-red);
+  --color-success: var(--color__merino-dark-ansi-green);
+  --color-warning: var(--color__merino-dark-ansi-yellow);
+  --color-info: var(--color__merino-dark-ansi-blue);
+}

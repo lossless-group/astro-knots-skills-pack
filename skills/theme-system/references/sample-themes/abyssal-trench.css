@@ -1,0 +1,72 @@
+/*
+ * Abyssal Trench, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Abyssal Trench" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__abyssal-trench-base: #07101b;        /* card background */
+  --color__abyssal-trench-ink: #bacbd7;         /* foreground ("Aa") */
+  --color__abyssal-trench-chip: #16324c;        /* prompt chip background ("~/") */
+  --color__abyssal-trench-chip-ink: #dde9f1;    /* prompt chip text */
+  --color__abyssal-trench-cursor: #57e7c1;      /* cursor block */
+  --color__abyssal-trench-cursor-ink: #07101b;  /* underscore drawn on the cursor */
+  --color__abyssal-trench-ansi-black: #0f1c2a;
+  --color__abyssal-trench-ansi-red: #dd6766;
+  --color__abyssal-trench-ansi-green: #59ca98;
+  --color__abyssal-trench-ansi-yellow: #d1b361;
+  --color__abyssal-trench-ansi-blue: #4f8fd0;
+  --color__abyssal-trench-ansi-magenta: #8d79c6;
+  --color__abyssal-trench-ansi-cyan: #45becf;
+  --color__abyssal-trench-ansi-white: #9fb2bf;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-abyssal-trench,
+.theme-abyssal-trench[data-mode="dark"] {
+  --color-background: var(--color__abyssal-trench-base);
+  --color-surface: color-mix(in oklab, var(--color__abyssal-trench-ink) 6%, var(--color__abyssal-trench-base));
+  --color-text: var(--color__abyssal-trench-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__abyssal-trench-ink) 62%, var(--color__abyssal-trench-base));
+  --color-border: color-mix(in oklab, var(--color__abyssal-trench-ink) 16%, var(--color__abyssal-trench-base));
+
+  --color-accent: var(--color__abyssal-trench-cursor);
+  --color-accent-contrast: var(--color__abyssal-trench-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__abyssal-trench-chip);
+  --color-badge-text: var(--color__abyssal-trench-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__abyssal-trench-ansi-red);
+  --color-success: var(--color__abyssal-trench-ansi-green);
+  --color-warning: var(--color__abyssal-trench-ansi-yellow);
+  --color-info: var(--color__abyssal-trench-ansi-blue);
+}
+
+/*
+ * Worked example: a vibrant mode derived from this palette. It is the only
+ * derived mode in the sample set. Vibrant is dark-based (see
+ * references/vibrant-mode-implementation.md): it keeps the dark background,
+ * goes glassy on surfaces, makes borders neon and adds glow and a
+ * four-stop gradient built from the ANSI swatches.
+ */
+.theme-abyssal-trench[data-mode="vibrant"] {
+  --color-background: color-mix(in oklab, var(--color__abyssal-trench-base) 80%, black);
+  --color-surface: color-mix(in oklab, var(--color__abyssal-trench-chip) 55%, transparent);
+  --color-text: var(--color__abyssal-trench-chip-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__abyssal-trench-chip-ink) 70%, var(--color__abyssal-trench-base));
+  --color-border: var(--color__abyssal-trench-cursor);
+
+  --fx-glow-opacity: 0.55;
+  --fx-glow-spread: 48px;
+  --fx-headline-gradient: linear-gradient(90deg,
+    var(--color__abyssal-trench-ansi-green), var(--color__abyssal-trench-ansi-cyan),
+    var(--color__abyssal-trench-ansi-blue), var(--color__abyssal-trench-ansi-magenta));
+}

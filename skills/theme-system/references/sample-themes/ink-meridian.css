@@ -1,0 +1,51 @@
+/*
+ * Ink Meridian, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Ink Meridian" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__ink-meridian-base: #111622;        /* card background */
+  --color__ink-meridian-ink: #cdd5e8;         /* foreground ("Aa") */
+  --color__ink-meridian-chip: #293657;        /* prompt chip background ("~/") */
+  --color__ink-meridian-chip-ink: #e6ebf6;    /* prompt chip text */
+  --color__ink-meridian-cursor: #88a7f1;      /* cursor block */
+  --color__ink-meridian-cursor-ink: #111622;  /* underscore drawn on the cursor */
+  --color__ink-meridian-ansi-black: #1c2232;
+  --color__ink-meridian-ansi-red: #d96c79;
+  --color__ink-meridian-ansi-green: #84c08c;
+  --color__ink-meridian-ansi-yellow: #d5b171;
+  --color__ink-meridian-ansi-blue: #7595e6;
+  --color__ink-meridian-ansi-magenta: #a286de;
+  --color__ink-meridian-ansi-cyan: #6eb7d4;
+  --color__ink-meridian-ansi-white: #abb6cd;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-ink-meridian,
+.theme-ink-meridian[data-mode="dark"] {
+  --color-background: var(--color__ink-meridian-base);
+  --color-surface: color-mix(in oklab, var(--color__ink-meridian-ink) 6%, var(--color__ink-meridian-base));
+  --color-text: var(--color__ink-meridian-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__ink-meridian-ink) 62%, var(--color__ink-meridian-base));
+  --color-border: color-mix(in oklab, var(--color__ink-meridian-ink) 16%, var(--color__ink-meridian-base));
+
+  --color-accent: var(--color__ink-meridian-cursor);
+  --color-accent-contrast: var(--color__ink-meridian-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__ink-meridian-chip);
+  --color-badge-text: var(--color__ink-meridian-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__ink-meridian-ansi-red);
+  --color-success: var(--color__ink-meridian-ansi-green);
+  --color-warning: var(--color__ink-meridian-ansi-yellow);
+  --color-info: var(--color__ink-meridian-ansi-blue);
+}

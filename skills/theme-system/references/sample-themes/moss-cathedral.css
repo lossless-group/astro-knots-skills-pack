@@ -1,0 +1,51 @@
+/*
+ * Moss Cathedral, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Moss Cathedral" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__moss-cathedral-base: #101710;        /* card background */
+  --color__moss-cathedral-ink: #c8d4c2;         /* foreground ("Aa") */
+  --color__moss-cathedral-chip: #2a4029;        /* prompt chip background ("~/") */
+  --color__moss-cathedral-chip-ink: #e5ede1;    /* prompt chip text */
+  --color__moss-cathedral-cursor: #99d58f;      /* cursor block */
+  --color__moss-cathedral-cursor-ink: #101710;  /* underscore drawn on the cursor */
+  --color__moss-cathedral-ansi-black: #1c261b;
+  --color__moss-cathedral-ansi-red: #ce7568;
+  --color__moss-cathedral-ansi-green: #7ebe73;
+  --color__moss-cathedral-ansi-yellow: #cbb461;
+  --color__moss-cathedral-ansi-blue: #729cbc;
+  --color__moss-cathedral-ansi-magenta: #9f88ba;
+  --color__moss-cathedral-ansi-cyan: #72baa0;
+  --color__moss-cathedral-ansi-white: #abb9a6;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-moss-cathedral,
+.theme-moss-cathedral[data-mode="dark"] {
+  --color-background: var(--color__moss-cathedral-base);
+  --color-surface: color-mix(in oklab, var(--color__moss-cathedral-ink) 6%, var(--color__moss-cathedral-base));
+  --color-text: var(--color__moss-cathedral-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__moss-cathedral-ink) 62%, var(--color__moss-cathedral-base));
+  --color-border: color-mix(in oklab, var(--color__moss-cathedral-ink) 16%, var(--color__moss-cathedral-base));
+
+  --color-accent: var(--color__moss-cathedral-cursor);
+  --color-accent-contrast: var(--color__moss-cathedral-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__moss-cathedral-chip);
+  --color-badge-text: var(--color__moss-cathedral-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__moss-cathedral-ansi-red);
+  --color-success: var(--color__moss-cathedral-ansi-green);
+  --color-warning: var(--color__moss-cathedral-ansi-yellow);
+  --color-info: var(--color__moss-cathedral-ansi-blue);
+}

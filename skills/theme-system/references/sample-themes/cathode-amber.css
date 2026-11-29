@@ -1,0 +1,53 @@
+/*
+ * Cathode Amber, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Cathode Amber" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ *
+ * Note: Amber-phosphor palette: the cursor and the yellow swatch are the same amber, so --color-warning equals --color-accent.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__cathode-amber-base: #141009;        /* card background */
+  --color__cathode-amber-ink: #edc786;         /* foreground ("Aa") */
+  --color__cathode-amber-chip: #483213;        /* prompt chip background ("~/") */
+  --color__cathode-amber-chip-ink: #fee7bb;    /* prompt chip text */
+  --color__cathode-amber-cursor: #ffb427;      /* cursor block */
+  --color__cathode-amber-cursor-ink: #140f08;  /* underscore drawn on the cursor */
+  --color__cathode-amber-ansi-black: #231a0f;
+  --color__cathode-amber-ansi-red: #df7841;
+  --color__cathode-amber-ansi-green: #b7a841;
+  --color__cathode-amber-ansi-yellow: #ffb427;
+  --color__cathode-amber-ansi-blue: #c38e51;
+  --color__cathode-amber-ansi-magenta: #c88b64;
+  --color__cathode-amber-ansi-cyan: #d0a854;
+  --color__cathode-amber-ansi-white: #c9a873;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-cathode-amber,
+.theme-cathode-amber[data-mode="dark"] {
+  --color-background: var(--color__cathode-amber-base);
+  --color-surface: color-mix(in oklab, var(--color__cathode-amber-ink) 6%, var(--color__cathode-amber-base));
+  --color-text: var(--color__cathode-amber-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__cathode-amber-ink) 62%, var(--color__cathode-amber-base));
+  --color-border: color-mix(in oklab, var(--color__cathode-amber-ink) 16%, var(--color__cathode-amber-base));
+
+  --color-accent: var(--color__cathode-amber-cursor);
+  --color-accent-contrast: var(--color__cathode-amber-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__cathode-amber-chip);
+  --color-badge-text: var(--color__cathode-amber-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__cathode-amber-ansi-red);
+  --color-success: var(--color__cathode-amber-ansi-green);
+  --color-warning: var(--color__cathode-amber-ansi-yellow);
+  --color-info: var(--color__cathode-amber-ansi-blue);
+}

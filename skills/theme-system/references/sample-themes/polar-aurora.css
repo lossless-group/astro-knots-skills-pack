@@ -1,0 +1,51 @@
+/*
+ * Polar Aurora, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Polar Aurora" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__polar-aurora-base: #0c1016;        /* card background */
+  --color__polar-aurora-ink: #d0d8e0;         /* foreground ("Aa") */
+  --color__polar-aurora-chip: #1f3549;        /* prompt chip background ("~/") */
+  --color__polar-aurora-chip-ink: #e8f0f6;    /* prompt chip text */
+  --color__polar-aurora-cursor: #7ef4b6;      /* cursor block */
+  --color__polar-aurora-cursor-ink: #0c1016;  /* underscore drawn on the cursor */
+  --color__polar-aurora-ansi-black: #161d26;
+  --color__polar-aurora-ansi-red: #ea6c85;
+  --color__polar-aurora-ansi-green: #5de39e;
+  --color__polar-aurora-ansi-yellow: #e2c66b;
+  --color__polar-aurora-ansi-blue: #6ca3e6;
+  --color__polar-aurora-ansi-magenta: #a387ee;
+  --color__polar-aurora-ansi-cyan: #4ed6dc;
+  --color__polar-aurora-ansi-white: #aab8c3;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-polar-aurora,
+.theme-polar-aurora[data-mode="dark"] {
+  --color-background: var(--color__polar-aurora-base);
+  --color-surface: color-mix(in oklab, var(--color__polar-aurora-ink) 6%, var(--color__polar-aurora-base));
+  --color-text: var(--color__polar-aurora-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__polar-aurora-ink) 62%, var(--color__polar-aurora-base));
+  --color-border: color-mix(in oklab, var(--color__polar-aurora-ink) 16%, var(--color__polar-aurora-base));
+
+  --color-accent: var(--color__polar-aurora-cursor);
+  --color-accent-contrast: var(--color__polar-aurora-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__polar-aurora-chip);
+  --color-badge-text: var(--color__polar-aurora-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__polar-aurora-ansi-red);
+  --color-success: var(--color__polar-aurora-ansi-green);
+  --color-warning: var(--color__polar-aurora-ansi-yellow);
+  --color-info: var(--color__polar-aurora-ansi-blue);
+}

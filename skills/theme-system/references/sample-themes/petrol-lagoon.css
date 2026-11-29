@@ -1,0 +1,51 @@
+/*
+ * Petrol Lagoon, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Petrol Lagoon" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__petrol-lagoon-base: #0e1719;        /* card background */
+  --color__petrol-lagoon-ink: #c4d7d7;         /* foreground ("Aa") */
+  --color__petrol-lagoon-chip: #1a393f;        /* prompt chip background ("~/") */
+  --color__petrol-lagoon-chip-ink: #e1eced;    /* prompt chip text */
+  --color__petrol-lagoon-cursor: #3bd3c3;      /* cursor block */
+  --color__petrol-lagoon-cursor-ink: #0d1618;  /* underscore drawn on the cursor */
+  --color__petrol-lagoon-ansi-black: #172325;
+  --color__petrol-lagoon-ansi-red: #db716b;
+  --color__petrol-lagoon-ansi-green: #74c68b;
+  --color__petrol-lagoon-ansi-yellow: #ceb469;
+  --color__petrol-lagoon-ansi-blue: #619ec9;
+  --color__petrol-lagoon-ansi-magenta: #9b8cc9;
+  --color__petrol-lagoon-ansi-cyan: #45c7ba;
+  --color__petrol-lagoon-ansi-white: #a2b6b6;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-petrol-lagoon,
+.theme-petrol-lagoon[data-mode="dark"] {
+  --color-background: var(--color__petrol-lagoon-base);
+  --color-surface: color-mix(in oklab, var(--color__petrol-lagoon-ink) 6%, var(--color__petrol-lagoon-base));
+  --color-text: var(--color__petrol-lagoon-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__petrol-lagoon-ink) 62%, var(--color__petrol-lagoon-base));
+  --color-border: color-mix(in oklab, var(--color__petrol-lagoon-ink) 16%, var(--color__petrol-lagoon-base));
+
+  --color-accent: var(--color__petrol-lagoon-cursor);
+  --color-accent-contrast: var(--color__petrol-lagoon-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__petrol-lagoon-chip);
+  --color-badge-text: var(--color__petrol-lagoon-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__petrol-lagoon-ansi-red);
+  --color-success: var(--color__petrol-lagoon-ansi-green);
+  --color-warning: var(--color__petrol-lagoon-ansi-yellow);
+  --color-info: var(--color__petrol-lagoon-ansi-blue);
+}

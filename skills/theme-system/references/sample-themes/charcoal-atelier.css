@@ -1,0 +1,51 @@
+/*
+ * Charcoal Atelier, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Charcoal Atelier" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__charcoal-atelier-base: #161616;        /* card background */
+  --color__charcoal-atelier-ink: #d4d1cc;         /* foreground ("Aa") */
+  --color__charcoal-atelier-chip: #3a3835;        /* prompt chip background ("~/") */
+  --color__charcoal-atelier-chip-ink: #edebe6;    /* prompt chip text */
+  --color__charcoal-atelier-cursor: #d65f3b;      /* cursor block */
+  --color__charcoal-atelier-cursor-ink: #161616;  /* underscore drawn on the cursor */
+  --color__charcoal-atelier-ansi-black: #222222;
+  --color__charcoal-atelier-ansi-red: #cf6d4f;
+  --color__charcoal-atelier-ansi-green: #9daa86;
+  --color__charcoal-atelier-ansi-yellow: #cbae7c;
+  --color__charcoal-atelier-ansi-blue: #8e9fb2;
+  --color__charcoal-atelier-ansi-magenta: #ad94a7;
+  --color__charcoal-atelier-ansi-cyan: #93afa8;
+  --color__charcoal-atelier-ansi-white: #b2afaa;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-charcoal-atelier,
+.theme-charcoal-atelier[data-mode="dark"] {
+  --color-background: var(--color__charcoal-atelier-base);
+  --color-surface: color-mix(in oklab, var(--color__charcoal-atelier-ink) 6%, var(--color__charcoal-atelier-base));
+  --color-text: var(--color__charcoal-atelier-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__charcoal-atelier-ink) 62%, var(--color__charcoal-atelier-base));
+  --color-border: color-mix(in oklab, var(--color__charcoal-atelier-ink) 16%, var(--color__charcoal-atelier-base));
+
+  --color-accent: var(--color__charcoal-atelier-cursor);
+  --color-accent-contrast: var(--color__charcoal-atelier-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__charcoal-atelier-chip);
+  --color-badge-text: var(--color__charcoal-atelier-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__charcoal-atelier-ansi-red);
+  --color-success: var(--color__charcoal-atelier-ansi-green);
+  --color-warning: var(--color__charcoal-atelier-ansi-yellow);
+  --color-info: var(--color__charcoal-atelier-ansi-blue);
+}

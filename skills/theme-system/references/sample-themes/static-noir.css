@@ -1,0 +1,51 @@
+/*
+ * Static Noir, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Static Noir" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__static-noir-base: #0b0b0a;        /* card background */
+  --color__static-noir-ink: #ebebeb;         /* foreground ("Aa") */
+  --color__static-noir-chip: #333333;        /* prompt chip background ("~/") */
+  --color__static-noir-chip-ink: #fdfdfd;    /* prompt chip text */
+  --color__static-noir-cursor: #ff1913;      /* cursor block */
+  --color__static-noir-cursor-ink: #0a0a0a;  /* underscore drawn on the cursor */
+  --color__static-noir-ansi-black: #1a1a1a;
+  --color__static-noir-ansi-red: #ff3a30;
+  --color__static-noir-ansi-green: #a7d08d;
+  --color__static-noir-ansi-yellow: #e3c15f;
+  --color__static-noir-ansi-blue: #88b1e7;
+  --color__static-noir-ansi-magenta: #c895ce;
+  --color__static-noir-ansi-cyan: #7cd0d4;
+  --color__static-noir-ansi-white: #c7c7c7;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-static-noir,
+.theme-static-noir[data-mode="dark"] {
+  --color-background: var(--color__static-noir-base);
+  --color-surface: color-mix(in oklab, var(--color__static-noir-ink) 6%, var(--color__static-noir-base));
+  --color-text: var(--color__static-noir-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__static-noir-ink) 62%, var(--color__static-noir-base));
+  --color-border: color-mix(in oklab, var(--color__static-noir-ink) 16%, var(--color__static-noir-base));
+
+  --color-accent: var(--color__static-noir-cursor);
+  --color-accent-contrast: var(--color__static-noir-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__static-noir-chip);
+  --color-badge-text: var(--color__static-noir-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__static-noir-ansi-red);
+  --color-success: var(--color__static-noir-ansi-green);
+  --color-warning: var(--color__static-noir-ansi-yellow);
+  --color-info: var(--color__static-noir-ansi-blue);
+}

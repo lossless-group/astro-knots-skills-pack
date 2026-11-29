@@ -1,0 +1,51 @@
+/*
+ * Misty Forest, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Misty Forest" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__misty-forest-base: #141a16;        /* card background */
+  --color__misty-forest-ink: #c6d1c5;         /* foreground ("Aa") */
+  --color__misty-forest-chip: #2f3f33;        /* prompt chip background ("~/") */
+  --color__misty-forest-chip-ink: #e3ebe2;    /* prompt chip text */
+  --color__misty-forest-cursor: #a2c2a0;      /* cursor block */
+  --color__misty-forest-cursor-ink: #141a16;  /* underscore drawn on the cursor */
+  --color__misty-forest-ansi-black: #1d2620;
+  --color__misty-forest-ansi-red: #c97a6f;
+  --color__misty-forest-ansi-green: #96bf90;
+  --color__misty-forest-ansi-yellow: #c6ae75;
+  --color__misty-forest-ansi-blue: #7ca3b6;
+  --color__misty-forest-ansi-magenta: #a494b9;
+  --color__misty-forest-ansi-cyan: #82b5a3;
+  --color__misty-forest-ansi-white: #aeb9ae;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-misty-forest,
+.theme-misty-forest[data-mode="dark"] {
+  --color-background: var(--color__misty-forest-base);
+  --color-surface: color-mix(in oklab, var(--color__misty-forest-ink) 6%, var(--color__misty-forest-base));
+  --color-text: var(--color__misty-forest-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__misty-forest-ink) 62%, var(--color__misty-forest-base));
+  --color-border: color-mix(in oklab, var(--color__misty-forest-ink) 16%, var(--color__misty-forest-base));
+
+  --color-accent: var(--color__misty-forest-cursor);
+  --color-accent-contrast: var(--color__misty-forest-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__misty-forest-chip);
+  --color-badge-text: var(--color__misty-forest-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__misty-forest-ansi-red);
+  --color-success: var(--color__misty-forest-ansi-green);
+  --color-warning: var(--color__misty-forest-ansi-yellow);
+  --color-info: var(--color__misty-forest-ansi-blue);
+}

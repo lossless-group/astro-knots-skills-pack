@@ -16,6 +16,7 @@ The Lossless Group's firm-wide conventions for theme architecture, visual modes,
 - Implementing two-tier token systems
 - Deciding between `theme.css` vs `global.css` organization
 - Creating `/brand-kit` or `/design-system` reference pages
+- Picking a starting palette for a new site (see "Sample themes")
 - User mentions "vibrant mode", "two-tier tokens", "mode switcher", "theme architecture"
 
 ## Core Principles (WIP)
@@ -58,6 +59,18 @@ See `references/file-organization.md` (TBD).
 
 - **`astro-knots`** — this skill extracts patterns from astro-knots sites
 - **`context-vigilance`** — `/brand-kit` and `/design-system` pages follow doc conventions
+
+## Sample themes
+
+`references/sample-themes/` holds 27 dark palettes sampled from the built-in
+themes of the terminal app Rex, one `<theme>.css` per theme in the two-tier
+format above (sampled tier 1, semantic tier 2 for dark mode), plus a
+`preview.html` that shows them all as cards. Reach for them when a new site
+or a redesign direction needs a starting palette, or when a client asks to
+see options. Read `references/sample-themes/README.md` first: it explains
+which tokens are sampled and which derived, how to add the light and vibrant
+modes (one worked vibrant example is in `abyssal-trench.css`), and which
+palettes don't fit the status-color mapping.
 
 ## Canonical References
 

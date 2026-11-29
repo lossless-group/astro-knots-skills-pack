@@ -1,0 +1,51 @@
+/*
+ * Cobalt Foundry, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Cobalt Foundry" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__cobalt-foundry-base: #11151c;        /* card background */
+  --color__cobalt-foundry-ink: #c3ccd9;         /* foreground ("Aa") */
+  --color__cobalt-foundry-chip: #22395e;        /* prompt chip background ("~/") */
+  --color__cobalt-foundry-chip-ink: #e2e9f1;    /* prompt chip text */
+  --color__cobalt-foundry-cursor: #60a5ff;      /* cursor block */
+  --color__cobalt-foundry-cursor-ink: #11151c;  /* underscore drawn on the cursor */
+  --color__cobalt-foundry-ansi-black: #1b2129;
+  --color__cobalt-foundry-ansi-red: #e0706f;
+  --color__cobalt-foundry-ansi-green: #89b369;
+  --color__cobalt-foundry-ansi-yellow: #d0aa61;
+  --color__cobalt-foundry-ansi-blue: #5d93de;
+  --color__cobalt-foundry-ansi-magenta: #9985cc;
+  --color__cobalt-foundry-ansi-cyan: #5cb4c8;
+  --color__cobalt-foundry-ansi-white: #a3aebb;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-cobalt-foundry,
+.theme-cobalt-foundry[data-mode="dark"] {
+  --color-background: var(--color__cobalt-foundry-base);
+  --color-surface: color-mix(in oklab, var(--color__cobalt-foundry-ink) 6%, var(--color__cobalt-foundry-base));
+  --color-text: var(--color__cobalt-foundry-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__cobalt-foundry-ink) 62%, var(--color__cobalt-foundry-base));
+  --color-border: color-mix(in oklab, var(--color__cobalt-foundry-ink) 16%, var(--color__cobalt-foundry-base));
+
+  --color-accent: var(--color__cobalt-foundry-cursor);
+  --color-accent-contrast: var(--color__cobalt-foundry-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__cobalt-foundry-chip);
+  --color-badge-text: var(--color__cobalt-foundry-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__cobalt-foundry-ansi-red);
+  --color-success: var(--color__cobalt-foundry-ansi-green);
+  --color-warning: var(--color__cobalt-foundry-ansi-yellow);
+  --color-info: var(--color__cobalt-foundry-ansi-blue);
+}

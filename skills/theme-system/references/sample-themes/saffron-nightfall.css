@@ -1,0 +1,53 @@
+/*
+ * Saffron Nightfall, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Saffron Nightfall" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ *
+ * Note: The cursor and the yellow swatch are the same saffron, so --color-warning equals --color-accent.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__saffron-nightfall-base: #13131f;        /* card background */
+  --color__saffron-nightfall-ink: #d7d3c8;         /* foreground ("Aa") */
+  --color__saffron-nightfall-chip: #33324c;        /* prompt chip background ("~/") */
+  --color__saffron-nightfall-chip-ink: #efebdf;    /* prompt chip text */
+  --color__saffron-nightfall-cursor: #ffc130;      /* cursor block */
+  --color__saffron-nightfall-cursor-ink: #13131f;  /* underscore drawn on the cursor */
+  --color__saffron-nightfall-ansi-black: #1e1e2f;
+  --color__saffron-nightfall-ansi-red: #db6e5b;
+  --color__saffron-nightfall-ansi-green: #a0b56e;
+  --color__saffron-nightfall-ansi-yellow: #ffc130;
+  --color__saffron-nightfall-ansi-blue: #7f8ecd;
+  --color__saffron-nightfall-ansi-magenta: #b488bd;
+  --color__saffron-nightfall-ansi-cyan: #7db8ae;
+  --color__saffron-nightfall-ansi-white: #b4b0a4;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-saffron-nightfall,
+.theme-saffron-nightfall[data-mode="dark"] {
+  --color-background: var(--color__saffron-nightfall-base);
+  --color-surface: color-mix(in oklab, var(--color__saffron-nightfall-ink) 6%, var(--color__saffron-nightfall-base));
+  --color-text: var(--color__saffron-nightfall-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__saffron-nightfall-ink) 62%, var(--color__saffron-nightfall-base));
+  --color-border: color-mix(in oklab, var(--color__saffron-nightfall-ink) 16%, var(--color__saffron-nightfall-base));
+
+  --color-accent: var(--color__saffron-nightfall-cursor);
+  --color-accent-contrast: var(--color__saffron-nightfall-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__saffron-nightfall-chip);
+  --color-badge-text: var(--color__saffron-nightfall-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__saffron-nightfall-ansi-red);
+  --color-success: var(--color__saffron-nightfall-ansi-green);
+  --color-warning: var(--color__saffron-nightfall-ansi-yellow);
+  --color-info: var(--color__saffron-nightfall-ansi-blue);
+}

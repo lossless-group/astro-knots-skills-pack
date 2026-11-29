@@ -1,0 +1,51 @@
+/*
+ * Oxblood Library, a sample theme for the theme-system skill.
+ * Palette sampled from the pixels of Rex's built-in "Oxblood Library" theme card
+ * (screenshot taken 2026-11-21). Name kept as Rex's for reference.
+ * Tier 1 values are sampled; tier 2 maps them. Only --color-surface,
+ * --color-text-muted and --color-border are derived (color-mix), not sampled.
+ * Rex ships it as a dark theme, so only the dark mode is defined here.
+ */
+
+/* Tier 1: named tokens (private to the theme) */
+:root {
+  --color__oxblood-library-base: #181012;        /* card background */
+  --color__oxblood-library-ink: #dccbc1;         /* foreground ("Aa") */
+  --color__oxblood-library-chip: #42282c;        /* prompt chip background ("~/") */
+  --color__oxblood-library-chip-ink: #efe3dc;    /* prompt chip text */
+  --color__oxblood-library-cursor: #d26457;      /* cursor block */
+  --color__oxblood-library-cursor-ink: #181012;  /* underscore drawn on the cursor */
+  --color__oxblood-library-ansi-black: #261b1d;
+  --color__oxblood-library-ansi-red: #c55d53;
+  --color__oxblood-library-ansi-green: #98ad75;
+  --color__oxblood-library-ansi-yellow: #d3a65e;
+  --color__oxblood-library-ansi-blue: #9097b6;
+  --color__oxblood-library-ansi-magenta: #b97f93;
+  --color__oxblood-library-ansi-cyan: #93b0a0;
+  --color__oxblood-library-ansi-white: #bcaba2;
+}
+
+/* Tier 2: semantic tokens, dark mode (the class alone also gets dark) */
+.theme-oxblood-library,
+.theme-oxblood-library[data-mode="dark"] {
+  --color-background: var(--color__oxblood-library-base);
+  --color-surface: color-mix(in oklab, var(--color__oxblood-library-ink) 6%, var(--color__oxblood-library-base));
+  --color-text: var(--color__oxblood-library-ink);
+  --color-text-muted: color-mix(in oklab, var(--color__oxblood-library-ink) 62%, var(--color__oxblood-library-base));
+  --color-border: color-mix(in oklab, var(--color__oxblood-library-ink) 16%, var(--color__oxblood-library-base));
+
+  --color-accent: var(--color__oxblood-library-cursor);
+  --color-accent-contrast: var(--color__oxblood-library-cursor-ink);
+  --color-primary: var(--color-accent);
+
+  --color-badge: var(--color__oxblood-library-chip);
+  --color-badge-text: var(--color__oxblood-library-chip-ink);
+
+  --color-selection: var(--color-accent);
+  --color-selection-text: var(--color-accent-contrast);
+
+  --color-danger: var(--color__oxblood-library-ansi-red);
+  --color-success: var(--color__oxblood-library-ansi-green);
+  --color-warning: var(--color__oxblood-library-ansi-yellow);
+  --color-info: var(--color__oxblood-library-ansi-blue);
+}
