@@ -15,6 +15,7 @@ The Lossless Group's firm-wide conventions for theme architecture, visual modes,
 - Debugging mode toggle issues (light/dark/vibrant not working)
 - Implementing two-tier token systems
 - Deciding between `theme.css` vs `global.css` organization
+- Styling a selected, current, pressed or disabled state, or text that vanishes in one
 - Creating `/brand-kit` or `/design-system` reference pages
 - Picking a starting palette for a new site (see "Sample themes")
 - User mentions "vibrant mode", "two-tier tokens", "mode switcher", "theme architecture"
@@ -54,6 +55,15 @@ See `references/two-tier-tokens.md` (TBD).
 - **`global.css`** — imports `@tailwindcss`, imports `theme.css`, base resets
 
 See `references/file-organization.md` (TBD).
+
+### 4. Colors Come as a Set
+
+A part with kinds or states (tabs, toggles, blocks, menu items) sets **every** color it has in **every** state, as private
+properties that point at semantic tokens. One rule paints. The chosen state comes last. Splitting `background` and `color`
+across rules is how text disappears when two states meet.
+
+Read `references/component-states.md` before styling anything with a current, selected or pressed state. It has the
+pattern, a unit test for it, and how to handle paper-like surfaces that stay light in every mode.
 
 ## Cross-skill ties
 
